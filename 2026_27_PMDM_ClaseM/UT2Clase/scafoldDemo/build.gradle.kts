@@ -4,13 +4,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.scafolddemo"
+    namespace = "com.example.scafoldemo2"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.scafolddemo"
+        applicationId = "com.example.scafolddemo2"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
