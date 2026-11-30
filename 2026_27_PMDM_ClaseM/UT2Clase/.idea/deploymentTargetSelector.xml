@@ -14,10 +14,6 @@
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>
-      <SelectionState runConfigName="scafolddemo2">
-        <option name="selectionMode" value="DROPDOWN" />
-        <DialogSelection />
-      </SelectionState>
       <SelectionState runConfigName="formularios">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
@@ -43,6 +39,10 @@
         <DialogSelection />
       </SelectionState>
       <SelectionState runConfigName="MainActivity">
+        <option name="selectionMode" value="DROPDOWN" />
+        <DialogSelection />
+      </SelectionState>
+      <SelectionState runConfigName="listatareas">
         <option name="selectionMode" value="DROPDOWN" />
         <DialogSelection />
       </SelectionState>

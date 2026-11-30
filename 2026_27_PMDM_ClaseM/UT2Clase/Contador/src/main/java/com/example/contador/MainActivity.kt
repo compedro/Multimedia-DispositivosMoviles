@@ -73,6 +73,7 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Contador(modifier: Modifier= Modifier) {
+    Log.d("Contador","Contador se ejecuta")  // Sirve para ver en el log el proceso  y el mensaje asociado
     var contador by rememberSaveable { mutableStateOf(0) }
     var pulsaciones by rememberSaveable { mutableIntStateOf(0) }
     val colorNumero = if (contador<0) {
