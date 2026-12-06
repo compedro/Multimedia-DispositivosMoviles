@@ -8,6 +8,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -134,7 +135,7 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     fun FilaTarea(tarea: Tarea) {
-        Card(modifier = Modifier.fillMaxSize()) {
+        Card(modifier = Modifier.fillMaxWidth()) {
             Text(
                 text = tarea.titulo,
                 modifier = Modifier.padding(16.dp)

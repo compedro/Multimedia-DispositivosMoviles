@@ -5,6 +5,7 @@ import android.os.PersistableBundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -26,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
@@ -53,21 +55,21 @@ private fun PantallaRegistro() {
     ProyectoUT2ClaseTheme {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
 //            Text(text = "Formulario", modifier = Modifier.padding(innerPadding))
-            FormulacioRegistro(modifier = Modifier.padding(innerPadding))
+            FormularioRegistro(modifier = Modifier.padding(innerPadding))
 
         }
     }
 }
 
 @Composable
-fun FormulacioRegistro(modifier: Modifier = Modifier) {
-    var mensaje by remember { mutableStateOf("")}
-    var nombre by remember { mutableStateOf("")}
-    var apellidos by remember { mutableStateOf("")}
+fun FormularioRegistro(modifier: Modifier = Modifier) {
+    var mensaje by remember { mutableStateOf("") }
+    var nombre by remember { mutableStateOf("") }
+    var apellidos by remember { mutableStateOf("") }
     var email by remember { mutableStateOf("") }
-    var contrasenia by remember { mutableStateOf("")}
-        var edad by remember { mutableStateOf("")}
-            var telefono by remember { mutableStateOf("")}
+    var contrasenia by remember { mutableStateOf("") }
+    var edad by remember { mutableStateOf("") }
+    var telefono by remember { mutableStateOf("") }
 
 //    var mensaje = ""
     Column(
@@ -81,35 +83,35 @@ fun FormulacioRegistro(modifier: Modifier = Modifier) {
     {
         Text("Registro", style = MaterialTheme.typography.headlineMedium)
 
-        Text(mensaje)
         OutlinedTextField(
             value = nombre,
-            onValueChange = {nombre = it},
-            label = {Text("Nombre")},
+            onValueChange = { nombre = it },
+            label = { Text("Nombre") },
             singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-
+            modifier = Modifier.fillMaxWidth(),
+            placeholder = {Text(text = "Pon aqui tu nombre")
+            }
 
         )
         OutlinedTextField(
             value = apellidos,
-            onValueChange = {apellidos = it},
-            label = {Text("Apellido")},
+            onValueChange = { apellidos = it },
+            label = { Text("Apellido") },
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = email,
-            onValueChange = {email = it},
-            label = {Text("email")},
+            onValueChange = { email = it },
+            label = { Text("email") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = contrasenia,
-            onValueChange = {contrasenia = it},
-            label = {Text("constraseña")},
+            onValueChange = { contrasenia = it },
+            label = { Text("constraseña") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             visualTransformation = PasswordVisualTransformation(),
@@ -117,22 +119,24 @@ fun FormulacioRegistro(modifier: Modifier = Modifier) {
         )
         OutlinedTextField(
             value = edad,
-            onValueChange = {edad = it},
-            label = {Text("edad")},
+            onValueChange = { edad = it },
+            label = { Text("edad") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             modifier = Modifier.fillMaxWidth()
         )
         OutlinedTextField(
             value = telefono,
-            onValueChange = {telefono = it},
-            label = {Text("telefono")},
+            onValueChange = { telefono = it },
+            label = { Text("telefono") },
             singleLine = true,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             modifier = Modifier.fillMaxWidth()
         )
 
-        Button(onClick = {mensaje= "Te has registrado , $nombre $apellidos"})
+        Text(mensaje)
+
+        Button(onClick = { mensaje = "Te has registrado , $nombre $apellidos" })
         {
             Text("Registrarse")
         }
